@@ -5,27 +5,35 @@
 import random
 import tkinter as tk
 from tkinter import messagebox
-from PIL import Image, ImageTk                  # lets tkinter open .jpg files
+from PIL import Image, ImageTk                  
+# REFERENCE FOR USING Pillow (PIL) TO OPEN A .jpg IMAGE IN TKINTER
+# OneUptime (2026). How to Fix Tkinter Image Display Issues. [online] OneUptime.com.
+# Available at: https://oneuptime.com/blog/post/2026-01-25-fix-tkinter-image-display-issues/markdown [Accessed 27 Nov. 2026].
 
 ###############################
 ###### DECLARE VARIABLES ######
 ###############################
 
-JOKE_FILE = "Exercise 2 - Alexa tell me a Joke\\randomJokes.txt"    # the file that contains the jokes
-IMAGE_FILE = "Exercise 2 - Alexa tell me a Joke\\wallpaper.jpg"     # the background image
-jokes = []                                                          # all jokes from the file, each one is [setup, punchline]
-remaining = []                                                      # remaining jokes that haven't been told yet
-current_joke = None                                                 # the joke alexa is currently telling
-bg_raw = None                                                       # the original wallpaper, kept so it can be resized again and again
-bg_photo = None                                                     # the resized wallpaper (kept in a variable so tkinter doesn't delete it)
-bg_label = None                                                     # the label that displays the wallpaper
+JOKE_FILE = "assessment_01\\randomJokes.txt"    # the file that contains the jokes
+IMAGE_FILE = "assessment_01\\wallpaper.jpg"     # the background image
+jokes = []                                      # all jokes from the file, each one is [setup, punchline]
+remaining = []                                  # remaining jokes that haven't been told yet
+current_joke = None                             # the joke alexa is currently telling
+bg_raw = None                                   # the original wallpaper, kept so it can be resized again and again
+
+# REFERENCE FOR KEEPING A VARIABLE POINTING AT THE IMAGE (bg_photo)
+# Python.org Discussions (n.d.). Tkinter: don't deallocate images that are in use. [online] Discuss.python.org.
+# Available at: https://discuss.python.org/t/tkinter-dont-deallocate-images-that-are-in-use/106993 [Accessed 27 Nov. 2026].
+
+bg_photo = None                                 # the resized wallpaper (kept in a variable so tkinter doesn't delete it)
+bg_label = None                                 # the label that displays the wallpaper
 
 
 #####################
 ###### STYLING ######
 #####################
 
-BG_COLOUR = "#4a8a8f"          # teal desktop background/ if bg image cant be loaded
+BG_COLOUR = "#4a8a8f"          # teal, only shown if the wallpaper can't be found
 TITLE_COLOR = "#1f4f57"        # dark teal title bar
 FRAME_COLOR = "#d8cba0"        # tan window frame and menu bar
 PAGE_COLOR = "#f6efd9"         # cream "paper" inside the window
@@ -34,7 +42,7 @@ BUTTON_COLOR = "#d9cb98"       # tan buttons
 BUTTON_HOVER = "#c9ba82"       # darker tan when a button is pressed
 TEXT_COLOR = "#222222"         # dark text and outlines
 MUTED_COLOR = "#8a8466"        # grey text for disabled buttons
-FONT_NAME = "Tahoma"           # retro windows font
+FONT_NAME = "Tahoma"             # retro windows font
 
 
 ###############################
@@ -43,11 +51,19 @@ FONT_NAME = "Tahoma"           # retro windows font
 
 def load_jokes():                                   # reads the jokes from the .txt file and returns a list of [setup, punchline]
     joke_list = []
+
+    # REFERENCE FOR USING try AND except TO HANDLE A MISSING FILE
+    # W3Schools (2026). Python Try Except. [online] W3schools.com.
+    # Available at: https://www.w3schools.com/Python/python_try_except.asp [Accessed 27 Nov. 2026].
     try:
         with open(JOKE_FILE, "r", encoding="utf-8") as file:
             for line in file:
                 line = line.strip()
                 if "?" in line:
+
+    # REFERENCE FOR USING split() WITH maxsplit = 1
+    # W3Schools (2026). Python String split() Method. [online] W3schools.com.
+    # Available at: https://www.w3schools.com/Python/ref_string_split.asp [Accessed 27 Nov. 2026].
                     parts = line.split("?", 1)      # split on the first question mark only, in case the punchline has one in it
                     setup = parts[0].strip() + "?"
                     punchline = parts[1].strip()
@@ -56,6 +72,7 @@ def load_jokes():                                   # reads the jokes from the .
     except FileNotFoundError:
         messagebox.showerror("File missing", "Could not find " + JOKE_FILE)
     return joke_list
+
 
 def load_background():                              # loads the wallpaper and puts it behind everything else
     global bg_raw, bg_photo, bg_label
@@ -68,6 +85,13 @@ def load_background():                              # loads the wallpaper and pu
     except FileNotFoundError:
         messagebox.showerror("Image missing", "Could not find " + IMAGE_FILE)
 
+
+# REFERENCE FOR RESIZING A BACKGROUND IMAGE WHEN THE WINDOW SIZE CHANGES
+# Tutorialspoint (n.d.). How to resize the background image to window size in Tkinter? [online] Tutorialspoint.com.
+        # Available at: https://www.tutorialspoint.com/article/how-to-resize-the-background-image-to-window-size-in-tkinter [Accessed 27 Nov. 2026].
+# REFERENCE FOR RESIZING FROM A STORED COPY OF THE ORIGINAL IMAGE (bg_raw)
+# GeeksforGeeks (2022). How to Dynamically Resize Background Images - Tkinter. [online] GeeksforGeeks.
+        # Available at: https://www.geeksforgeeks.org/how-to-dynamically-resize-background-images-tkinter/amp/ [Accessed 27 Nov. 2026].
 
 def resize_background(event):                       # runs every time the window changes size, stretches the wallpaper to fit
     global bg_photo
@@ -83,10 +107,22 @@ def resize_background(event):                       # runs every time the window
 
 
 def pick_joke():                                    # picks a random joke without repeating until all have been told
+
+    # REFERENCE FOR USING global TO CHANGE A GLOBAL VARIABLE INSIDE A FUNCTION
+    # W3Schools (2026). Python Global Variables. [online] W3schools.com.
+            # Available at: https://www.w3schools.com/python/gloss_python_global_variables.asp [Accessed 27 Nov. 2026].
     global remaining
     if len(remaining) == 0:
-        remaining = list(jokes)
+        remaining = list(jokes)                     # copy, so shuffling doesn't scramble the original list
+
+    # REFERENCE FOR USING shuffle() (CHANGES THE LIST ITSELF, RETURNS NOTHING)
+    # W3Schools (2026). Python Random shuffle() Method. [online] W3schools.com.
+            # Available at: https://www.w3schools.com/Python/ref_random_shuffle.asp [Accessed 27 Nov. 2026].
         random.shuffle(remaining)
+
+    # REFERENCE FOR USING pop() (REMOVES AND RETURNS THE LAST ITEM)
+    # W3Schools (2026). Python List pop() Method. [online] W3schools.com.
+            # Available at: https://www.w3schools.com/Python/ref_list_pop.asp [Accessed 27 Nov. 2026].
     return remaining.pop()
 
 
@@ -105,6 +141,10 @@ def tell_new_joke():
     joke_btn.config(state="disabled")               # lock the buttons until alexa has finished "thinking"
     punch_btn.config(state="disabled")
     next_btn.config(state="disabled")
+
+    # REFERENCE FOR USING after() WITH THE FUNCTION NAME AND NO BRACKETS
+    # RichMac (2017). tkinter after method executing immediately. [online] Stack Overflow (mirror copy).
+            # Available at: https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/47852221/tkinter-after-method-executing-immediately [Accessed 27 Nov. 2026].
     root.after(600, show_setup)                     # waits 600ms, then runs show_setup
 
 
@@ -115,6 +155,9 @@ def show_punchline():                               # shows the punchline below 
     punch_btn.config(state="disabled")
 
 
+# REFERENCE FOR USING destroy() IN COMMAND
+# Elance, P. (2026). Destroy() Method in Tkinter - Python. [online] Tutorialspoint.com.
+        # Available at: https://www.tutorialspoint.com/article/destroy-method-in-tkinter-python [Accessed 22 Nov. 2026].
 def quit_app():
     if messagebox.askyesno("Quit", "Do you want to stop talking to Alexa?"):
         root.destroy()
@@ -141,7 +184,7 @@ window_frame.pack(fill="both", expand=True, padx=50, pady=15)
 title_bar = tk.Frame(window_frame, bg=TITLE_COLOR)
 title_bar.pack(fill="x")
 
-title_label = tk.Label(title_bar, text="Alexa - Office Assistant", font=(FONT_NAME, 11, "bold"),
+title_label = tk.Label(title_bar, text="Alexa - Joke Assistant", font=(FONT_NAME, 11, "bold"),
                        bg=TITLE_COLOR, fg="white")
 title_label.pack(side="left", padx=8, pady=5)
 
