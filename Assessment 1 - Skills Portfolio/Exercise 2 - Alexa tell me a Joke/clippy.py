@@ -14,8 +14,8 @@ from PIL import Image, ImageTk
 ###### DECLARE VARIABLES ######
 ###############################
 
-JOKE_FILE = "assessment_01\\randomJokes.txt"    # the file that contains the jokes
-IMAGE_FILE = "assessment_01\\wallpaper.jpg"     # the background image
+JOKE_FILE = "Exercise 2 - Alexa tell me a Joke\\randomJokes.txt"    # the file that contains the jokes
+IMAGE_FILE = "Exercise 2 - Alexa tell me a Joke\\wallpaper.jpg"     # the background image
 jokes = []                                      # all jokes from the file, each one is [setup, punchline]
 remaining = []                                  # remaining jokes that haven't been told yet
 current_joke = None                             # the joke alexa is currently telling
