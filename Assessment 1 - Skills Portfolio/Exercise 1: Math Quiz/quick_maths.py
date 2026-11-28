@@ -35,7 +35,103 @@ quiz_over = False
 ###### DEFINE FUNCTIONS #######
 ###############################
 
-tbd
+def switch_to_frame(frame):                                             # switches frame
+    frame.tkraise()
+
+def make_button(parent, text, command):                                 # makes a button with the shared styling
+    return tk.Button(parent, text=text, command=command,
+                     font=(FONT_NAME, 14, "bold"),
+                     bg=BUTTON_COLOUR, fg="white",
+                     activebackground="#3d566e", activeforeground="white",
+                     relief="flat", cursor="hand2")
+
+def rng(difficulty):                                                    # rng stands for random number generator
+    if difficulty == "easy":
+        return random.randint(1, 9), random.randint(1, 9)               # easy returns single digits
+    elif difficulty == "medium":
+        return random.randint(10, 99), random.randint(10, 99)           # medium returns double digits
+    else:                                                               # else works because only other option provided is hard
+        return random.randint(1000, 9999), random.randint(1000, 9999)   # hard returns four digits
+
+def operation():                                                        # returns random operation for each question
+    return random.choice(["+", "-"])
+
+def check_guess(guess, answer):
+    global attempts                                                     # global makes sure changes to attempts within function apply everywhere
+    attempts += 1                                                       # adds attempt every time function is run
+    if guess == answer:
+        if attempts == 1:                                               # correct answer on first attempt rewards 10 points
+            points = 10
+        else:
+            points = 5                                                  # correct answer on second attempt rewards 5 points
+        return True, points                                             # returns boolean and points
+    else:
+        if attempts >= 2:
+            return False, 0                                             # returns 0 points, which skips the question
+        return False, None                                              # returns no points, which allows user to try again
+
+def next_question():
+    global num1, num2, op, answer, attempts, question_number
+    attempts = 0                                                        # resets attempts every question
+    question_number += 1                                                # increases question number every time it is called
+    num1, num2 = rng(difficulty)
+    op = operation()
+    if op == "+":
+        answer = num1 + num2
+    else:
+        if num1 < num2:                                                 # makes sure answer is not negative
+            num1, num2 = num2, num1
+        answer = num1 - num2
+    info_label.config(text=f"{difficulty.capitalize()}  |  Question {question_number} of {total_questions}  |  Score: {score}")
+    question_label.config(text=f"{num1} {op} {num2} = ?")
+    feedback.config(text="Enter your answer above", fg=MUTED_COLOUR)
+    entry.delete(0, tk.END)                                             # clear answer box for new question
+    entry.focus()                                                       # puts the cursor in the answer box
+
+def start_quiz(chosen):
+    global difficulty, score, question_number, quiz_over
+    difficulty = chosen                                                 # this difficulty is assigned globally so it can be used in functions like rng
+                                                                        # resets score, question number, and quiz_over for new quiz
+    score = 0
+    question_number = 0
+    quiz_over = False
+    next_question()                                                     # generate and show first question
+    switch_to_frame(quizframe)
+
+def finish():     # ends quiz
+    global quiz_over
+    quiz_over = True
+    final_label.config(text=f"You scored {score} out of {total_questions * 10}")     # displays final score
+    if score >= (total_questions * 10) / 2:                                          # pass mark is half of the total points
+        message_label.config(text="You passed!")
+    else:
+        message_label.config(text="Better luck next time!")
+    switch_to_frame(resultframe)
+
+def on_submit(event=None):                                                           # event=None lets the Enter key use this function too
+    global score
+    if quiz_over:
+        return
+    try:
+        guess = int(entry.get())
+    except ValueError:
+        feedback.config(text="Please type a whole number", fg="red")
+        return
+
+    correct, points = check_guess(guess, answer)
+    if correct:
+        score += points                                                              # increases score by amount of points returned by check_guess function
+        if question_number >= total_questions:                                       # compares question number to total questions
+            finish()                                                                 # if same, ends quiz
+        else:
+            next_question()                                                          # if not same, goes next question
+    elif points == 0:                                                                # if points return 0, will skip question as there have been 2 attempts
+        if question_number >= total_questions:
+            finish()
+        else:
+            next_question()
+    else:
+        feedback.config(text="Wrong! Try again.", fg="red")                          # lets user know they can try again
 
 ############################
 ###### Create window #######
