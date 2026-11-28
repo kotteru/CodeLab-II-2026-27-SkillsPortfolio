@@ -14,7 +14,7 @@ BG_COLOUR = "#111010"          # dark background
 BUTTON_COLOUR = "#1c1f31"      # dark blue-grey buttons
 TEXT_COLOUR = "#8fa1ff"        # light purple text
 MUTED_COLOUR = "#777777"       # grey text for small labels
-FONT_NAME = "Poppins"            # falls back to a default font if not installed
+FONT_NAME = "Poppins"          # Have this font installed or else...
 
 ###############################
 ###### DECLARE VARIABLES ######
