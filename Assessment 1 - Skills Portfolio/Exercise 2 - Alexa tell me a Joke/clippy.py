@@ -185,7 +185,7 @@ window_frame.pack(fill="both", expand=True, padx=50, pady=15)
 title_bar = tk.Frame(window_frame, bg=TITLE_COLOR)
 title_bar.pack(fill="x")
 
-title_label = tk.Label(title_bar, text="Alexa - Joke Assistant", font=(FONT_NAME, 11, "bold"),
+title_label = tk.Label(title_bar, text="Alexa - Office Assistant", font=(FONT_NAME, 11, "bold"),
                        bg=TITLE_COLOR, fg="white")
 title_label.pack(side="left", padx=8, pady=5)
 
