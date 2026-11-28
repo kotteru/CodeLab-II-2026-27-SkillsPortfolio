@@ -33,7 +33,7 @@ bg_label = None                                 # the label that displays the wa
 ###### STYLING ######
 #####################
 
-BG_COLOUR = "#4a8a8f"          # teal, only shown if the wallpaper can't be found
+BG_COLOR = "#4a8a8f"          # teal, only shown if the wallpaper can't be found
 TITLE_COLOR = "#1f4f57"        # dark teal title bar
 FRAME_COLOR = "#d8cba0"        # tan window frame and menu bar
 PAGE_COLOR = "#f6efd9"         # cream "paper" inside the window
@@ -171,7 +171,8 @@ root = tk.Tk()
 root.title("Alexa Tell Me A Joke")
 root.geometry("640x480")                            # default size only, the window can still be resized
 root.minsize(480, 400)                              # smallest size before the layout starts getting cut off
-root.config(bg=BG_COLOUR)
+root.config(bg=BG_COLOR)
+root.iconbitmap('assessment_01\\clippy.ico')        # sets the window icon to the clippy office assistant
 
 load_background()                                   # must come before the other widgets so they sit on top of the picture
 root.bind("<Configure>", resize_background)         # calls resize_background whenever the window size changes
