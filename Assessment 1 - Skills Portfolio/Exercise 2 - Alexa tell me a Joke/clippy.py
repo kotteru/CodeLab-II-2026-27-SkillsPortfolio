@@ -33,7 +33,7 @@ bg_label = None                                 # the label that displays the wa
 ###### STYLING ######
 #####################
 
-BG_COLOR = "#4a8a8f"          # teal, only shown if the wallpaper can't be found
+BG_COLOR = "#4a8a8f"           # teal, only shown if the wallpaper can't be found
 TITLE_COLOR = "#1f4f57"        # dark teal title bar
 FRAME_COLOR = "#d8cba0"        # tan window frame and menu bar
 PAGE_COLOR = "#f6efd9"         # cream "paper" inside the window
