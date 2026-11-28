@@ -12,6 +12,7 @@ from PIL import Image, ImageTk                  # lets tkinter open .jpg files
 ###############################
 
 JOKE_FILE = "assessment_01\\randomJokes.txt"    # the file that contains the jokes
+IMAGE_FILE = "assessment_01\\wallpaper.jpg"     # the background image
 jokes = []                                      # all jokes from the file, each one is [setup, punchline]
 remaining = []                                  # remaining jokes that haven't been told yet
 current_joke = None                             # the joke alexa is currently telling
@@ -24,7 +25,7 @@ bg_label = None                                 # the label that displays the wa
 ###### STYLING ######
 #####################
 
-BG_COLOUR = "#4a8a8f"          # teal desktop background
+BG_COLOUR = "#4a8a8f"          # teal desktop background/ if bg image cant be loaded
 TITLE_COLOR = "#1f4f57"        # dark teal title bar
 FRAME_COLOR = "#d8cba0"        # tan window frame and menu bar
 PAGE_COLOR = "#f6efd9"         # cream "paper" inside the window
@@ -55,6 +56,31 @@ def load_jokes():                                   # reads the jokes from the .
     except FileNotFoundError:
         messagebox.showerror("File missing", "Could not find " + JOKE_FILE)
     return joke_list
+
+def load_background():                              # loads the wallpaper and puts it behind everything else
+    global bg_raw, bg_photo, bg_label
+    try:
+        bg_raw = Image.open(IMAGE_FILE)
+        picture = bg_raw.resize((640, 480), Image.BILINEAR)     # starting size matches the default window size
+        bg_photo = ImageTk.PhotoImage(picture)
+        bg_label = tk.Label(root, image=bg_photo)
+        bg_label.place(x=0, y=0, relwidth=1, relheight=1)       # covers the whole window
+    except FileNotFoundError:
+        messagebox.showerror("Image missing", "Could not find " + IMAGE_FILE)
+
+
+def resize_background(event):                       # runs every time the window changes size, stretches the wallpaper to fit
+    global bg_photo
+    if event.widget != root:                        # ignore resize events coming from widgets inside the window
+        return
+    if bg_raw is None:                              # no wallpaper was loaded, so nothing to resize
+        return
+    if event.width < 50 or event.height < 50:       # ignore tiny sizes (e.g. when minimised)
+        return
+    picture = bg_raw.resize((event.width, event.height), Image.BILINEAR)
+    bg_photo = ImageTk.PhotoImage(picture)
+    bg_label.config(image=bg_photo)
+
 
 def pick_joke():                                    # picks a random joke without repeating until all have been told
     global remaining
