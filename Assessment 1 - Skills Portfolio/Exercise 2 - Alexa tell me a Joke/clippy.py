@@ -11,14 +11,14 @@ from PIL import Image, ImageTk                  # lets tkinter open .jpg files
 ###### DECLARE VARIABLES ######
 ###############################
 
-JOKE_FILE = "assessment_01\\randomJokes.txt"    # the file that contains the jokes
-IMAGE_FILE = "assessment_01\\wallpaper.jpg"     # the background image
-jokes = []                                      # all jokes from the file, each one is [setup, punchline]
-remaining = []                                  # remaining jokes that haven't been told yet
-current_joke = None                             # the joke alexa is currently telling
-bg_raw = None                                   # the original wallpaper, kept so it can be resized again and again
-bg_photo = None                                 # the resized wallpaper (kept in a variable so tkinter doesn't delete it)
-bg_label = None                                 # the label that displays the wallpaper
+JOKE_FILE = "Exercise 2 - Alexa tell me a Joke\\randomJokes.txt"    # the file that contains the jokes
+IMAGE_FILE = "Exercise 2 - Alexa tell me a Joke\\wallpaper.jpg"     # the background image
+jokes = []                                                          # all jokes from the file, each one is [setup, punchline]
+remaining = []                                                      # remaining jokes that haven't been told yet
+current_joke = None                                                 # the joke alexa is currently telling
+bg_raw = None                                                       # the original wallpaper, kept so it can be resized again and again
+bg_photo = None                                                     # the resized wallpaper (kept in a variable so tkinter doesn't delete it)
+bg_label = None                                                     # the label that displays the wallpaper
 
 
 #####################
