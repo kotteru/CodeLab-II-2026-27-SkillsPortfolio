@@ -1,6 +1,20 @@
-# CODELAB II ASSESSMENT 01
+# CODELAB II ASSESSMENT 01                                                              
+#           ...       ....
+#        ...   ..   ..    ...
+#       .        . .  o      .
+#      .          v           .
+#      . o       ___     o    .
+#      .     _---   -_      .
+#     o .   /^        '\     .
+#        . /   _- /|.  |  o
+#          |f1/0   @\Y?u\
+#      o   /u'\_ v _/ f:j|    o
+#         /!#%|'-_- '\%k*|
+#     o   |*@/        \_/
+#         \)&|           
+#
 # Creative Computing Y2 G2 - Miguel Abelardo L Camilo
-# Exercise 2:Alexa Tell me a Joke
+# Exercise 2: Alexa Tell me a Joke
 
 import random
 import tkinter as tk
