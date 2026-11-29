@@ -1,7 +1,20 @@
-# CODELAB II ASSESSMENT 01
+# CODELAB II ASSESSMENT 01                                                              
+#           ...       ....
+#        ...   ..   ..    ...
+#       .        . .  o      .
+#      .          v           .
+#      . o       ___     o    .
+#      .     _---   -_      .
+#     o .   /^        '\     .
+#        . /   _- /|.  |  o
+#          |f1/0   @\Y?u\
+#      o   /u'\_ v _/ f:j|    o
+#         /!#%|'-_- '\%k*|
+#     o   |*@/        \_/
+#         \)&|           
+#
 # Creative Computing Y2 G2 - Miguel Abelardo L Camilo
 # Exercise 1: Math Quiz
-
 
 import tkinter as tk
 import random                     # used to make the random numbers and random operations
