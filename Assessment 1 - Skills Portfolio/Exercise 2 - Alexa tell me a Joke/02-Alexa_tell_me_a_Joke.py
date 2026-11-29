@@ -56,7 +56,7 @@ BUTTON_COLOR = "#d9cb98"       # tan buttons
 BUTTON_HOVER = "#c9ba82"       # darker tan when a button is pressed
 TEXT_COLOR = "#222222"         # dark text and outlines
 MUTED_COLOR = "#8a8466"        # grey text for disabled buttons
-FONT_NAME = "Tahoma"             # retro windows font
+FONT_NAME = "Tahoma"           # retro windows font
 
 
 ###############################
