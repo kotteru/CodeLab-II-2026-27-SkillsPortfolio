@@ -132,7 +132,7 @@ def check_answer():
     # compares the guess to the real answer
     if user_answer == correct_answer:
         score += 1                                              # 1 point for every correct answer
-        feedback_label.config(text="Correct!", fg="#6fdc8c")    # fg changes the text colour, green for correct
+        feedback_label.config(text="Correct!", fg="#6fdc8c")    # fg changes the text color, green for correct
     else:
         feedback_label.config(text=f"Wrong! The answer was {correct_answer}", fg="#ff6b6b")   # red for wrong, also shows the answer
 
@@ -166,9 +166,9 @@ def make_button(parent, text, command):
     # this saves me from copy and pasting the same styling for every button
     button = tk.Button(parent, text=text, command=command,
                        font=(FONT, 13, "bold"), bg=BTN, fg="white",
-                       activebackground=BTN_HOVER, activeforeground="white",     # the colours while the button is being clicked
+                       activebackground=BTN_HOVER, activeforeground="white",     # the colors while the button is being clicked
                        relief="flat", bd=0, cursor="hand2")                      # flat and no border for the modern look, hand2 gives the pointer cursor
-    # change the colour when the mouse goes over the button
+    # change the color when the mouse goes over the button
     # the lambda has "event" because bind() always sends an event to the function
     button.bind("<Enter>", lambda event: button.config(bg=BTN_HOVER))            # mouse moves onto the button
     button.bind("<Leave>", lambda event: button.config(bg=BTN))                  # mouse moves off the button
@@ -183,7 +183,7 @@ root.title("Simple Math Quiz!!")                                # text shown at 
 root.geometry("700x600")                                        # width x height in pixels, same size as the design
 root.config(bg=BG)
 root.resizable(False, False)                                    # stops the user from resizing so the layout doesn't break
-root.iconbitmap('assessment_01\\mathquiz.ico')                  # sets the window icon to a purple lucky block icon
+root.iconbitmap('Exercise 1 - Math Quiz\\mathquiz.ico')         # sets the window icon to a purple lucky block icon
 
 # this program uses the Poppins font from google fonts if a computer doesn't have it installed falls back to Arial
 # so I check the list of fonts and use Arial if it's missing
@@ -239,7 +239,7 @@ question_label = tk.Label(quiz_frame, text="", font=(FONT, 36, "bold"), bg=BG, f
 question_label.pack(pady=20)
 
 # the answer box, I styled it to match the buttons
-# insertbackground is the colour of the blinking cursor, without it the cursor is black and can't be seen on the dark background
+# insertbackground is the color of the blinking cursor, without it the cursor is black and can't be seen on the dark background
 answer_entry = tk.Entry(quiz_frame, font=(FONT, 18), width=10, justify="center",
                         bg=BTN, fg="white", insertbackground="white",
                         relief="flat", highlightthickness=0)
