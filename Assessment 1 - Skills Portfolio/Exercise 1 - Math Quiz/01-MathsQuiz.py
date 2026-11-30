@@ -291,5 +291,4 @@ root.bind("<Return>", lambda event: check_answer())
 show_frame(menu_frame)
 
 # RUN GUI WINDOW
-# mainloop keeps the window open and listening for clicks and key presses
 root.mainloop()
