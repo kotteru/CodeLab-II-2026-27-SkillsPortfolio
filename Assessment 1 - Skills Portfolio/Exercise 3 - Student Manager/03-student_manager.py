@@ -372,14 +372,14 @@ logo = tk.Label(sidebar, text="Student\nManager", font=("Roboto", 22, "bold"), b
 logo.place(x=10, y=20, width=200, height=70)
 
 menu_items = [
-    ("1  View all records", menu_all),
-    ("2  Find a student", menu_find),
-    ("3  Highest mark", menu_highest),
-    ("4  Lowest mark", menu_lowest),
-    ("5  Sort records", menu_sort),
-    ("6  Add a student", menu_add),
-    ("7  Delete a student", menu_delete),
-    ("8  Update a student", menu_update)
+    ("  View all records", menu_all),
+    ("  Find a student", menu_find),
+    ("  Highest mark", menu_highest),
+    ("  Lowest mark", menu_lowest),
+    ("  Sort records", menu_sort),
+    ("  Add a student", menu_add),
+    ("  Delete a student", menu_delete),
+    ("  Update a student", menu_update)
 ]
 menu_buttons = []
 for i in range(len(menu_items)):     # makes one button for each menu item
